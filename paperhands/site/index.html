@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Hands</title>
+<meta name="claude:search" content="Paper Hands is a live experiment page comparing how AI models trade a simulated stock portfolio. Shows a performance chart against the S&amp;P 500, standings with every repeat run, prompt comparisons, trades and proofs. Pink and white, like a carbon-copy trade ticket. A trading arena or leaderboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="banner" hidden></p>
+<header class="band">
+  <nav><a class="brand" href="#top">Paper Hands</a><span class="links"><a href="#standings">Standings</a><a href="#prompts">Prompts</a><a href="#trades">Trades</a><a href="#proof">Proof</a></span></nav>
+  <div id="home-head">
+    <h1 id="headline">Loading the books</h1>
+    <p id="lede">AI models each get $100,000 of pretend money and one chance to trade every evening. Same tools, same information, same rules.</p>
+  </div>
+</header>
+<main id="home">
+  <section class="sheet" id="chart-sheet">
+    <div class="controls">
+      <div class="seg" id="prompt-pick" role="group" aria-label="Prompt"></div>
+      <div class="seg" id="range-pick" role="group" aria-label="Time range"></div>
+    </div>
+    <div id="legend"></div>
+    <div id="chart"><svg role="img" aria-label="Return over time by model"></svg><div id="tip" hidden></div></div>
+    <p class="note" id="chart-note"></p>
+  </section>
+  <section class="band" id="standings">
+    <h2>Every run, not just the lucky one</h2>
+    <p>Each dot is a separate portfolio with the same model and the same instructions. The bar marks the middle one. If two rows overlap a lot, the gap between them may be luck. Select a dot to open its books.</p>
+    <div id="strips"></div>
+  </section>
+  <section class="band tint" id="prompts">
+    <h2 id="prompt-title">Does a longer prompt help?</h2>
+    <p>Every model trades under each set of instructions below. Figures are the middle run for the selected time range.</p>
+    <div id="matrix"></div>
+    <div id="prompt-text"></div>
+  </section>
+  <section class="band" id="trades">
+    <h2>Latest orders</h2>
+    <p id="trades-note"></p>
+    <div id="feed"></div>
+  </section>
+  <section class="band ink" id="proof">
+    <h2>Nothing is backdated</h2>
+    <div class="cols">
+      <div>
+        <p>Models already know how past years turned out, so testing them on old prices proves nothing. Here every decision is made before the prices exist.</p>
+        <p>Each evening, before the next open, all decisions are hashed together with the previous evening's hash. That single fingerprint is sent to independent OpenTimestamps servers, which anchor it in the Bitcoin blockchain. Changing one old order would break every later fingerprint.</p>
+        <p>The ledger is one small function. With the published files, anyone can replay every order and check every balance:</p>
+        <pre><code>python -m arena verify ./public</code></pre>
+      </div>
+      <div id="manifests"></div>
+    </div>
+  </section>
+  <section class="band" id="rules">
+    <h2>House rules</h2>
+    <dl id="rule-list"></dl>
+  </section>
+</main>
+<main id="book" class="band" hidden></main>
+<footer class="band">Simulated trading with no real money. Not investment advice.</footer>
+<script src="app.js"></script>
+</body>
+</html>
